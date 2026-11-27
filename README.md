@@ -1,6 +1,6 @@
 # Autopsy GUI for Linux
 
-[Español latinoamericano](README.es.md) · American English
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](README.es.md)
 
 Independent Linux desktop integration and Debian packaging by **Jan Herrera (Lupo-SysAdmin)**.
 
