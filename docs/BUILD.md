@@ -1,6 +1,6 @@
-# Build and release / Construcción y publicación
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](BUILD.es.md)
 
-## American English
+# Build and release
 
 Release-specific fixes: the 4.23.1 ZIP contains TSK classes with class-file major version 65 (Java 21), even though the upstream installation script says Java 17. This integration therefore bundles Java 21. The TSK 4.15.0 source tarball also omits `tsk/pool/tsk_lvm.hpp`; the unchanged header from the same official tag is provided in `packaging/upstream/` under its original CPL-1.0 license.
 
@@ -15,25 +15,13 @@ The TSK JAR is modified by adding `NATIVELIBS/amd64/linux/libtsk_jni.so` and a m
 
 GitHub Actions builds on manual dispatch and pushes to `main`; it runs the full container suite and uploads QA evidence only. Binary release publication is a separate step and must include the corresponding source assets. It does not publish a release or push changes. Native dependencies come from the builder's distro. Build source is repeatable, but OS dependencies/container tags are not immutable snapshots.
 
-## Español latinoamericano
-
-Correcciones específicas: el ZIP 4.23.1 contiene clases TSK con versión de bytecode 65 (Java 21), aunque el instalador de upstream indica Java 17. Por eso esta integración incluye Java 21. Las fuentes comprimidas de TSK 4.15.0 también omiten `tsk/pool/tsk_lvm.hpp`; se incluye el encabezado sin cambios del mismo tag oficial en `packaging/upstream/`, con su licencia CPL-1.0 original.
-
-Se agrega `NATIVELIBS/amd64/linux/libtsk_jni.so` al JAR de TSK junto con un aviso de modificación, conservando las clases Java originales. Su cargador exige esa ubicación interna. `LD_LIBRARY_PATH` resuelve `libtsk.so` privado y el lanzador asigna una caché privada para JNI. También se ajusta `etc/autopsy.conf` para retirar la ruta relativa del Java de Windows y el nombre del perfil de desarrollo.
-
-1. Revisa `versions.lock.json`. Los hashes provienen de metadatos oficiales. Actualiza Autopsy, TSK y Java de manera coordinada; no resuelvas `latest` durante la construcción.
-2. Construye con `packaging/Dockerfile`, basado en Ubuntu 24.04 amd64. Se compilan TSK/JNI y se utiliza el JAR correspondiente del ZIP, evitando descargar dependencias Maven sin control.
-3. `package.py` retira binarios Windows independientes, coloca bibliotecas y Java privados en `/opt/autopsy-gui`, conserva avisos e instala el lanzador. Calcula dependencias con `dpkg-shlibdeps`. Revisa `build/shlibdeps.log`: las bibliotecas privadas pueden carecer de metadatos Debian, pero las dependencias externas faltantes deben resolverse.
-4. Ejecuta los controles del paquete y `tests/NativeSmoke.java`. Prueba apertura gráfica e ingestión por separado. No se descarga ni compila software durante la instalación del paquete.
-5. Verifica instalación limpia, actualización, desinstalación y convivencia con Autopsy antiguo en cada distribución. Diferencias de ABI pueden requerir compilaciones separadas. No declares compatible un sistema sin probarlo.
-6. Publica una versión estable únicamente cuando las pruebas requeridas y el paquete de fuentes/avisos estén verificados. Adjunta todos los archivos de `dist/`, fuentes incluidas, además de logs, inventario de dependencias, hashes y commit. Los hashes no sustituyen una firma.
-
-GitHub Actions construye manualmente o al hacer push a `main`. Ejecuta la suite completa y adjunta solo evidencias de QA. La publicación binaria es un paso separado y debe incluir los archivos de fuentes correspondientes. No publica releases ni modifica el repositorio. Los repositorios del sistema y la etiqueta del contenedor no son snapshots inmutables.
-
-## SevenZip and source bundles / SevenZip y archivos de fuentes
+## SevenZip and source bundles
 
 `build-sevenzip.sh` builds the matching Sleuth Kit fork with the pinned build-only Temurin 8 JDK and C++98, runs all 17 upstream test groups serially, and verifies 76 identical Java classes. The application continues to run under Temurin 21. `bundle-third-party.py` verifies every source/redistributable hash. Embedded notices are collected without altering their text. See `third-party-sources.lock.json` and the redistribution record.
 
-`build-sevenzip.sh` compila el fork correspondiente con Temurin 8 fijado exclusivamente para construcción y C++98. Ejecuta los 17 grupos de pruebas de forma secuencial y verifica 76 clases Java idénticas. La aplicación sigue utilizando Temurin 21. `bundle-third-party.py` verifica los hashes de fuentes y redistribuibles; los avisos se conservan sin cambios.
+The build creates the SevenZip API JAR before parallel native/test compilation because upstream omits that dependency from the test target.
 
-The build creates the SevenZip API JAR before parallel native/test compilation because upstream omits that dependency from the test target. La construcción genera primero el JAR de la API antes de compilar los demás objetivos en paralelo, porque upstream omite esa dependencia en las pruebas.
+<a id="build-and-release--construcción-y-publicación"></a>
+<a id="american-english"></a>
+<a id="español-latinoamericano"></a>
+<a id="sevenzip-and-source-bundles--sevenzip-y-archivos-de-fuentes"></a>

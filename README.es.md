@@ -6,7 +6,7 @@ Integración independiente de escritorio Linux y empaquetado Debian por **Jan He
 
 Autopsy **4.23.1**, The Sleuth Kit **4.15.0** y un entorno Java privado Eclipse Temurin **21.0.13+9**. La interfaz gráfica original de Autopsy es desarrollada por el proyecto original. Este repositorio facilita construir, instalar y mantener su distribución Linux; no se atribuye la creación de esa interfaz.
 
-**Estado: estable para el flujo principal validado en amd64 con Ubuntu 24.04.5, Kali 2026.3 y Parrot 7.4.** Consulta los [resultados de validación](docs/VALIDATION.md) y las limitaciones de módulos indicadas abajo. Esta redistribución binaria es independiente y no es un paquete oficial de Debian, Kali, Parrot o Ubuntu.
+**Estado: estable para el flujo principal validado en amd64 con Ubuntu 24.04.5, Kali 2026.3 y Parrot 7.4.** Consulta los [resultados de validación](docs/VALIDATION.es.md) y las limitaciones de módulos indicadas abajo. Esta redistribución binaria es independiente y no es un paquete oficial de Debian, Kali, Parrot o Ubuntu.
 
 ## Instalación
 
@@ -27,7 +27,7 @@ sudo apt remove autopsy-gui
 
 La configuración se guarda en `${XDG_DATA_HOME:-~/.local/share}/autopsy-gui` y la caché en `${XDG_CACHE_HOME:-~/.cache}/autopsy-gui`. Tú eliges dónde guardar los casos. Desinstalar el paquete no borra casos ni configuración personal. El máximo de memoria Java predeterminado es 4 GB; puedes ajustar `AUTOPSY_GUI_HEAP=8G`. Para solicitar español: `autopsy-gui --locale es` (la traducción depende de Autopsy).
 
-Los perfiles nuevos desactivan aLEAPP, iLEAPP y YARA, exclusivos de Windows. Se conservan los perfiles existentes; si actualizas desde la revisión 1, desmarca esos tres módulos en Configure Ingest y Run Ingest Modules. Solr guarda sus registros y archivos de proceso en el perfil del usuario y escucha en localhost. Consulta las [pruebas](docs/TESTING.md) y la [registro de redistribución](docs/REDISTRIBUTION-REVIEW.md).
+Los perfiles nuevos desactivan aLEAPP, iLEAPP y YARA, exclusivos de Windows. Se conservan los perfiles existentes; si actualizas desde la revisión 1, desmarca esos tres módulos en Configure Ingest y Run Ingest Modules. Solr guarda sus registros y archivos de proceso en el perfil del usuario y escucha en localhost. Consulta las [pruebas](docs/TESTING.es.md) y la [registro de redistribución](docs/REDISTRIBUTION-REVIEW.es.md).
 
 ## Construcción
 
@@ -42,7 +42,7 @@ Los resultados quedan en `dist/`: `.deb`, manifiesto SHA-256, versiones fijadas 
 
 Los scripts verifican hashes SHA-256 fijados antes de extraer las descargas. TSK/JNI se compila desde el código oficial; el JAR Java correspondiente proviene del ZIP oficial de Autopsy. Los repositorios del sistema operativo no están fijados a snapshots, por lo que no se afirma reproducibilidad idéntica bit por bit.
 
-Consulta [arquitectura y publicación](docs/BUILD.md), [créditos y licencias](THIRD_PARTY.md) y [validación](docs/VALIDATION.md).
+Consulta [arquitectura y publicación](docs/BUILD.es.md), [créditos y licencias](THIRD_PARTY.es.md) y [validación](docs/VALIDATION.es.md).
 
 ## Alcance
 
@@ -57,7 +57,7 @@ Consulta [arquitectura y publicación](docs/BUILD.md), [créditos y licencias](T
 
 **Desarrollador y mantenedor de la integración Linux:** Jan Herrera — [Lupo-SysAdmin](https://github.com/Lupo-SysAdmin).
 
-**Aplicación, interfaz y motor forense originales:** Brian Carrier, Sleuth Kit Labs y colaboradores de Autopsy/The Sleuth Kit. **Java:** Eclipse Adoptium/Temurin y colaboradores de OpenJDK. Integración original bajo Apache-2.0; cada componente conserva su licencia. Consulta [NOTICE](NOTICE) y [THIRD_PARTY.md](THIRD_PARTY.md).
+**Aplicación, interfaz y motor forense originales:** Brian Carrier, Sleuth Kit Labs y colaboradores de Autopsy/The Sleuth Kit. **Java:** Eclipse Adoptium/Temurin y colaboradores de OpenJDK. Integración original bajo Apache-2.0; cada componente conserva su licencia. Consulta [NOTICE](NOTICE) y [THIRD_PARTY.md](THIRD_PARTY.es.md).
 
 Fuentes oficiales: [Autopsy](https://github.com/sleuthkit/autopsy/releases/tag/autopsy-4.23.1), [instrucciones Linux](https://github.com/sleuthkit/autopsy/blob/autopsy-4.23.1/Running_Linux_OSX.md), [TSK](https://github.com/sleuthkit/sleuthkit/releases/tag/sleuthkit-4.15.0).
 

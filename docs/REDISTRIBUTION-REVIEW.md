@@ -1,6 +1,6 @@
-# Redistribution record / Registro de redistribución
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-39D3C5?style=for-the-badge)](REDISTRIBUTION-REVIEW.es.md)
 
-## American English
+# Redistribution record
 
 This record describes the redistribution materials assembled for revision 4.23.1-3. It is a component-specific engineering review, not a certification of upstream's entire dependency tree. The original notices remain in the application. Additional notices and evidence are installed in `/usr/share/doc/autopsy-gui/licensing`; embedded JAR notices are also collected in `embedded-notices.tar.gz`.
 
@@ -25,24 +25,13 @@ For dependencies explicitly offered under alternative licenses, this distributio
 
 The integration imposes no additional restriction on modifying/replacing LGPL libraries, relinking against modified versions, or reverse engineering to debug those modifications. Libraries remain separate JARs/shared objects. Third-party licenses govern their respective components, including the proprietary runtime libraries. No trademark endorsement is claimed.
 
-## Español latinoamericano
+Additional notices cover AppleJavaExtensions, ASM, Bouncy Castle, ICEpdf, JGraphX, protobuf, OpenCV, WebP, Adobe XMP and other permissive libraries. BoringSSL notices match commit `49f0329110a1d93a5febc2bceceedc655d995420` recorded in Conscrypt 2.5.2. SpotBugs includes its complete source tree and LGPL license.
 
-Este registro describe los materiales de redistribución reunidos para la revisión 4.23.1-3. Es una revisión técnica por componente; no certifica todas las dependencias de upstream. Los avisos originales permanecen en la aplicación. Los avisos adicionales se instalan en `/usr/share/doc/autopsy-gui/licensing`; `embedded-notices.tar.gz` reúne también los avisos internos de los JAR.
-
-Se incluyen las fuentes originales de TSK y Temurin; el árbol completo de OpenJFX; las fuentes y archivos de construcción de JFreeChart, GStreamer Java, c3p0, mchange, JXMapViewer, JUnit y Jython; las fuentes publicadas de las API CDDL/EPL/MPL/LGPL; y las fuentes de nb-javac, Jemmy y Equinox con el parche y procedimiento de NetBeans. Los hashes y las URLs exactas están en `third-party-sources.lock.json`. La tabla anterior identifica las versiones y el tratamiento aplicado a cada componente.
-
-SevenZip se reconstruye desde el fork de Sleuth Kit `f308cd8`. Sus 76 clases Java coinciden byte por byte con las oficiales. El archivo nativo conserva el nombre `sevenzipjbinding-AllPlatforms.jar` por compatibilidad con el classpath, pero incluye solo Linux amd64. Se conservan las fuentes de p7zip y los avisos LGPL/unRAR. La compilación utiliza C++98 sin modificar esas fuentes.
-
-LICENSE4J conserva su licencia propietaria: su POM remite al EULA del editor, reproducido íntegramente en `licensing/license4j-eula.txt`. JAI y JAI ImageIO conservan los términos binarios de Sun; se entregan los redistribuibles originales completos y `jai_codec` junto a `jai_core`. Los archivos del proveedor forman parte de esta aplicación y no cambian a Apache-2.0. Instalar el paquete no activa los binarios nativos opcionales del archivo de ImageIO.
-
-Publica `autopsy-third-party-sources-4.23.1.tar.gz` junto con el `.deb`, las fuentes de TSK/Temurin, las fuentes de integración y `SHA256SUMS`. El script verifica cada descarga; los enlaces no sustituyen los archivos de fuentes de la publicación. En bibliotecas con alternativas expresas se utiliza la opción permisiva disponible, conservando también los avisos originales. El árbol de Jython proporciona las instrucciones de reubicación de sus clases JNR incorporadas; esas clases no tienen el mismo hash que el JAR independiente.
-
-Esta integración no agrega restricciones a modificar o sustituir bibliotecas LGPL, reenlazar con versiones modificadas ni realizar ingeniería inversa para depurar esas modificaciones. Las bibliotecas se mantienen separadas. Cada componente conserva su licencia; no se otorga un aval de las marcas originales.
-
-Additional notices cover AppleJavaExtensions, ASM, Bouncy Castle, ICEpdf, JGraphX, protobuf, OpenCV, WebP, Adobe XMP and other permissive libraries. BoringSSL notices match commit `49f0329110a1d93a5febc2bceceedc655d995420` recorded in Conscrypt 2.5.2. Se incluyen también los avisos de estas bibliotecas permisivas y de BoringSSL según el commit identificado dentro de Conscrypt. SpotBugs incluye su árbol de fuentes completo y licencia LGPL.
-
-## Revision 4 / Revisión 4
+## Revision 4
 
 Revision 4 supplies the complete private Temurin 21 JDK instead of the reduced JRE. The same publisher source archive covers this exact 21.0.13+9 build, and all JDK legal notices are retained. The other source and notice materials above are unchanged.
 
-La revisión 4 entrega el JDK Temurin 21 privado completo en lugar del JRE reducido. El mismo archivo de fuentes del editor corresponde a esta compilación 21.0.13+9 y se conservan todos sus avisos legales. Los demás materiales anteriores se mantienen.
+<a id="redistribution-record--registro-de-redistribución"></a>
+<a id="american-english"></a>
+<a id="español-latinoamericano"></a>
+<a id="revision-4--revisión-4"></a>
