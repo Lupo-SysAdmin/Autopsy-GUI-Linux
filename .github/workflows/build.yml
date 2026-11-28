@@ -3,7 +3,19 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths-ignore:
+      - 'README*.md'
+      - 'CHANGELOG*.md'
+      - 'THIRD_PARTY*.md'
+      - 'docs/**/*.md'
+      - 'packaging/upstream/README*.md'
   pull_request:
+    paths-ignore:
+      - 'README*.md'
+      - 'CHANGELOG*.md'
+      - 'THIRD_PARTY*.md'
+      - 'docs/**/*.md'
+      - 'packaging/upstream/README*.md'
 permissions:
   contents: read
 jobs:
@@ -12,6 +24,12 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Restore pinned download cache
+        id: downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: upstream-v1-${{ runner.os }}-${{ hashFiles('versions.lock.json', 'third-party-sources.lock.json') }}
       - name: Fetch the pinned official Autopsy asset through GitHub's API
         env:
           GH_TOKEN: ${{ github.token }}
@@ -21,10 +39,21 @@ jobs:
           lock = json.loads(pathlib.Path('versions.lock.json').read_text())['autopsy']
           tag = lock['url'].split('/releases/download/')[1].split('/')[0]
           pathlib.Path('.cache').mkdir(exist_ok=True)
-          subprocess.run(['gh', 'release', 'download', tag, '--repo', 'sleuthkit/autopsy',
+          if not (pathlib.Path('.cache') / lock['file']).exists():
+              subprocess.run(['gh', 'release', 'download', tag, '--repo', 'sleuthkit/autopsy',
                           '--pattern', lock['file'], '--dir', '.cache'], check=True)
           PYCODE
           python3 scripts/fetch.py autopsy
+      - name: Fetch and verify all pinned dependencies
+        run: |
+          python3 scripts/fetch.py
+          python3 scripts/bundle-third-party.py --fetch-only
+      - name: Save verified downloads
+        if: steps.downloads.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache
+          key: ${{ steps.downloads.outputs.cache-primary-key }}
       - name: Build image
         run: docker build -t autopsy-gui-builder -f packaging/Dockerfile .
       - name: Build package locally for validation

@@ -24,7 +24,10 @@ def main():
         target = cache / name
         if not target.exists():
             part = target.with_suffix(target.suffix + '.part')
-            subprocess.run(['curl', '--fail', '--location', '--retry', '3', '--silent',
+            print(f'Downloading: {item["file"]}', flush=True)
+            subprocess.run(['curl', '--fail', '--location', '--retry', '8',
+                            '--retry-max-time', '600', '--connect-timeout', '30',
+                            '--max-time', '600', '--silent',
                             '--show-error', '--proto', '=https', item['url'], '-o', str(part)], check=True)
             if digest(part) != item['sha256']:
                 part.unlink()

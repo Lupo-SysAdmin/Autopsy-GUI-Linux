@@ -25,3 +25,11 @@ The build creates the SevenZip API JAR before parallel native/test compilation b
 <a id="american-english"></a>
 <a id="español-latinoamericano"></a>
 <a id="sevenzip-and-source-bundles--sevenzip-y-archivos-de-fuentes"></a>
+
+## CI downloads and documentation changes
+
+CI reuses a download cache keyed by both lockfiles. Every reused archive is still verified against its pinned SHA-256 before building. Verified downloads are saved before compilation so a later build failure does not discard them. No compiled package is restored from this cache.
+
+Downloads allow eight retries for transient errors (including HTTP 429), with curl's exponential backoff and Retry-After handling. Connection timeout is 30 seconds; the retry window and each request are limited to 600 seconds. A failed download or hash mismatch still fails the job.
+
+Pushes and pull requests that only change root README/CHANGELOG/THIRD_PARTY Markdown files, Markdown under docs/, or packaging/upstream/README files skip the build. Code, packaging, lockfiles, license notices and workflow changes still run validation. Manual workflow_dispatch remains available for any documentation-only commit.

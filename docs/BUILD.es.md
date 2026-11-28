@@ -41,3 +41,11 @@ GitHub Actions construye manualmente o al hacer push a `main`. Ejecuta la suite 
 `build-sevenzip.sh` compila el fork correspondiente con Temurin 8 fijado exclusivamente para construcción y C++98. Ejecuta los 17 grupos de pruebas de forma secuencial y verifica 76 clases Java idénticas. La aplicación sigue utilizando Temurin 21. `bundle-third-party.py` verifica los hashes de fuentes y redistribuibles; los avisos se conservan sin cambios.
 
 The build creates the SevenZip API JAR before parallel native/test compilation because upstream omits that dependency from the test target. La construcción genera primero el JAR de la API antes de compilar los demás objetivos en paralelo, porque upstream omite esa dependencia en las pruebas.
+
+## Descargas de CI y cambios de documentación
+
+CI reutiliza una caché de descargas identificada por ambos archivos de versiones fijadas. Cada archivo se vuelve a verificar con su SHA-256 antes de construir. Las descargas verificadas se guardan antes de compilar, para conservarlas aunque falle una etapa posterior. No se recuperan paquetes compilados desde esta caché.
+
+Las descargas permiten ocho reintentos ante errores transitorios (incluido HTTP 429), con esperas exponenciales de curl y respeto de Retry-After. El tiempo de conexión es de 30 segundos; la ventana de reintentos y cada solicitud se limitan a 600 segundos. Un fallo de descarga o de hash sigue deteniendo el trabajo.
+
+Los pushes y pull requests que solo cambian archivos Markdown README/CHANGELOG/THIRD_PARTY de la raíz, Markdown dentro de docs/ o README de packaging/upstream/ no reconstruyen el paquete. Los cambios de código, empaquetado, versiones fijadas, avisos de licencia y workflows mantienen la validación. workflow_dispatch permite ejecutarla manualmente incluso para cambios de documentación.
